@@ -542,42 +542,44 @@ En règle générale, on doit faire un compromis entre la résolution (notre cap
 
 ## Exercices
 
+Les exercices marqués d'un astérisque (*) sont plus difficiles.
+
 ```{admonition} Exercice 1
 :class: note
-Vrai/faux. Le modèle de régression général peut être utilisé pour effectuer des statistiques de groupe pour les types de mesures suivantes…
- 1. IRMf
- 2. IRM T1 (VBM)
- 3. IRM T1 (volumétrie)
- 4. IRM T1 (épaisseur corticale)
- 5. Tomographie par émission de positrons
- 6. Imagerie optique
- 7. Imagerie de diffusion
+Vrai/faux. Dans une analyse massivement univariée de cartes de densité de matière grise (VBM)…
+ 1. On estime un modèle de régression séparé pour chaque voxel.
+ 2. Les résultats obtenus à deux voxels voisins sont statistiquement indépendants.
+ 3. Le même modèle pourrait être appliqué à des cartes de métabolisme du glucose (FDG-TEP) recueillies chez plusieurs participants.
+ 4. Le même modèle pourrait être appliqué à des mesures prises sur des canaux en imagerie optique, ou à des mesures moyennes sur un faisceau de fibres en IRM de diffusion.
+ 5. On parle d'analyse multivariée, parce que l'on analyse un très grand nombre de voxels.
 ```
 
 ```{admonition} Exercice 2
 :class: note
-Vrai/faux. La situation suivante inclut un problème de comparaisons multiples en statistique:
- 1. On effectue de manière répétée des mesures du volume cérébral chez N=100 sujets jeunes et N=100 sujets âgés, puis on compare statistiquement la moyenne des deux groupes.
- 2. On répète un test statistique à chaque voxel dans une image du cerveau, par exemple.
+Vrai/faux. La situation suivante inclut un problème de comparaisons multiples:
+ 1. On mesure le volume cérébral chez 100 participants jeunes et 100 participants âgés, puis on compare statistiquement la moyenne des deux groupes.
+ 2. On répète un test statistique à chaque voxel d'une image du cerveau.
  3. On acquiert 300 volumes cérébraux chez un individu en IRMf.
- 4. On a quatre sous-groupes, et on compare statistiquement chacune des trois paires possibles de sous-groupes, par exemple.
+ 4. On a trois sous-groupes, et on compare statistiquement chacune des trois paires possibles de sous-groupes.
+ 5. On compare l'épaisseur corticale de deux groupes dans chacune des 68 régions d'un atlas.
 ```
 
 ```{admonition} Exercice 3
 :class: note
-Choisissez la bonne réponse. On observe une différence de moyenne entre deux groupes, et l’on effectue un test statistique qui nous donne une valeur p.
- 1. La valeur p est la probabilité de l’hypothèse nulle où il n’existe pas de vraie différence.
- 2. Une faible valeur p indique une forte probabilité qu’il y ait une vraie différence.
- 3. La valeur p indique la probabilité d’observer cette différence, au moins, s’il n’existait vraiment aucune différence entre les deux groupes.
+Choisissez la bonne réponse. On observe une différence de moyenne entre deux groupes, et l'on effectue un test statistique qui nous donne une valeur `p`.
+ 1. La valeur `p` est la probabilité que l'hypothèse nulle (aucune vraie différence) soit vraie.
+ 2. Une faible valeur `p` indique une forte probabilité qu'il existe une vraie différence.
+ 3. La valeur `p` est la probabilité d'observer une différence au moins aussi grande que celle observée, s'il n'existait aucune vraie différence entre les deux groupes.
+ 4. La valeur `p` est la probabilité de se tromper en concluant qu'il existe une différence.
 ```
 
 ```{admonition} Exercice 4
 :class: note
 On considère les analyses suivantes:
- (hippocampe) On compare le volume de l’hippocampe entre deux groupes de sujets.
- * (VBM) On compare la densité de matière grise entre deux groupes de sujets à chaque voxel du cerveau.
- * (atlas) On compare le volume de régions cérébrales entre deux groupes de sujets, à partir d’un atlas qui comprend 90 régions.
- * (FDG) On compare le métabolisme du glucose entre deux groupes de sujets à chaque voxel du cerveau, à l’aide du FDG-TEP.
+ * (hippocampe) On compare le volume de l'hippocampe entre deux groupes de participants.
+ * (VBM) On compare la densité de matière grise entre deux groupes de participants, à chaque voxel du cerveau.
+ * (atlas) On compare le volume de régions cérébrales entre deux groupes de participants, à partir d'un atlas qui comprend 90 régions.
+ * (FDG) On compare le métabolisme du glucose entre deux groupes de participants à chaque voxel du cerveau, à l'aide de la FDG-TEP.
 
 On classe les analyses en fonction du nombre de comparaisons multiples impliquées. Choisissez la bonne réponse:
  1. VBM > atlas
@@ -589,19 +591,50 @@ On classe les analyses en fonction du nombre de comparaisons multiples impliqué
 
 ```{admonition} Exercice 5
 :class: note
-On souhaite comparer la connectivité au repos en IRMf à partir d’une région cible dans le cortex cingulaire postérieur entre deux groupes de sujets, jeunes vs âgés. On applique un modèle linéaire général à chaque voxel.
- * Décrivez les variables prédictives indispensables à inclure dans ce modèle.
- * Quelles autres variables vous semblent-elles importantes à inclure dans le modèle?
- * Est-ce que ces variables peuvent modifier la différence observée entre personnes jeunes et âgées?
+On souhaite comparer la connectivité au repos en IRMf entre deux groupes de participants, jeunes et âgés, à partir d'une région cible dans le cortex cingulaire postérieur (une région du réseau du mode par défaut). On applique un modèle linéaire général à chaque voxel.
+ 1. Décrivez les variables prédictives indispensables à inclure dans ce modèle.
+ 2. Quelles autres variables vous semble-t-il important d'inclure dans le modèle?
+ 3. L'ajout de ces variables peut-il modifier la différence estimée entre personnes jeunes et âgées?
 ```
 
 ```{admonition} Exercice 6
 :class: note
-Pour répondre aux questions de cet exercice, lisez d'abord l'article *Tau pathology in cognitively normal older adults* de Ziontz et collaborateurs (disponible comme [preprint](https://hdl.handle.net/10.1101%2F611186) sur Biorxiv sous licence CC0). Les questions suivantes requièrent des réponses à développement court.
+Pour répondre aux questions de cet exercice, lisez d'abord l'article *Tau pathology in cognitively normal older adults* de Ziontz et collaborateurs (disponible comme [prépublication](https://hdl.handle.net/10.1101%2F611186) sur bioRxiv sous licence CC0). Les questions suivantes portent sur l'analyse voxel par voxel de l'article, et requièrent des réponses à développement court.
 - Quelle est la variable dépendante du modèle linéaire?
 - Quelles variables explicatives sont incluses dans le modèle linéaire?
-- Sait on combien de comparaisons multiples sont faites?
-- Comment est-ce que les comparaisons multiples sont corrigées?
+- Sait-on combien de comparaisons multiples sont faites?
+- Comment le problème des comparaisons multiples est-il traité? Est-ce une correction au sens où l'entend ce chapitre?
+```
+
+```{admonition} Exercice 7
+:class: note
+Dans une analyse VBM, on estime le modèle `densite = b0 + b1 * age + e` chez des adultes de 18 à 90 ans. Pour un voxel, on obtient `b0 = 0,60` et `b1 = -0,003` (l'âge est en années).
+ 1. Quelle densité de matière grise le modèle prédit-il pour une personne de 30 ans? De 70 ans?
+ 2. Une participante de 70 ans a une densité mesurée de `0,45` à ce voxel. Que vaut son résidu?
+ 3. Peut-on dire que la densité de matière grise à la naissance est de `0,60` à ce voxel? Justifiez.
+```
+
+```{admonition} Exercice 8
+:class: note
+On estime à chaque voxel le modèle `densite = b0 + b1 * age + b2 * sexe + e`, où la variable indicatrice `sexe` vaut 0 pour les femmes et 1 pour les hommes. À un voxel, on obtient `b2 = 0,02`.
+ 1. Interprétez la valeur de `b2` en une phrase.
+ 2. Une collègue refait l'analyse en codant plutôt les femmes par 1 et les hommes par 0. Quelle valeur de `b2` obtient-elle? Le coefficient de l'âge `b1` change-t-il?
+```
+
+```{admonition} Exercice 9*
+:class: note
+Deux équipes analysent les mêmes 100 cartes VBM, avec le même masque du cerveau de 235 000 voxels et le même modèle. La seule différence est le lissage spatial: l'équipe A lisse les cartes avec un noyau de 5 mm, l'équipe B avec un noyau de 12 mm. Les deux équipes appliquent une correction de Bonferroni pour `p<0,05`.
+ 1. Le seuil corrigé de Bonferroni est-il le même pour les deux équipes? Justifiez.
+ 2. Pour laquelle des deux équipes la correction de Bonferroni est-elle la plus conservatrice, c'est-à-dire la plus sévère par rapport à ce qui serait nécessaire? Justifiez.
+```
+
+```{admonition} Exercice 10
+:class: note
+Une équipe s'attend à ce qu'une maladie réduise légèrement la densité de matière grise dans l'ensemble de l'hippocampe. Elle hésite entre deux analyses chez les mêmes participants:
+ * (A) une analyse VBM à chaque voxel du cerveau, avec une correction de Bonferroni;
+ * (B) un seul test, sur la densité moyenne de matière grise dans l'hippocampe.
+ 1. Quelle analyse a le plus de chances de détecter cet effet? Justifiez.
+ 2. Qu'est-ce que l'analyse (B) ne permet pas de savoir?
 ```
 
 ## Contributeurs
