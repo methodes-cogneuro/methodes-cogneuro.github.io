@@ -266,6 +266,7 @@ Il est possible d'obtenir des résultats aberrants en volumétrie, soit à cause
 Il est important d'effectuer un contrôle de qualité afin d'éliminer les images inutilisables avant de procéder aux analyses statistiques.
 Conserver ces dernières pourrait avoir des impacts importants sur les résultats ainsi que sur les conclusions tirées.
 
+(morphometrie-vbm)=
 ## VBM
 
 ### Densité de matière grise
